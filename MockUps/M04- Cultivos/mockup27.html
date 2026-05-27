@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF27 - Registro de Cosecha</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .card {
+      margin-top: 20px;
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: #fafafa;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .success {
+      margin-top: 15px;
+      padding: 12px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Registro de cosecha</h1>
+
+  <div class="card">
+    <h3>Tomate Cherry - Invernadero Norte</h3>
+
+    <label>Fecha de cosecha</label>
+    <input type="date">
+
+    <label>Cantidad cosechada (opcional)</label>
+    <input type="number" placeholder="Ej: 150 kg">
+
+    <button onclick="showMessage()">Registrar cosecha</button>
+
+    <div class="success" id="message">
+      Cosecha registrada correctamente.
+    </div>
+  </div>
+</div>
+
+<script>
+  function showMessage() {
+    document.getElementById("message").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF02 - Inicio de Sesión</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 380px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+
+    .links {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .success {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .error {
+      background: #fdecea;
+      color: #c62828;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Iniciar sesión</h1>
+    <p>Accede al sistema Smart Greenhouse</p>
+
+    <form onsubmit="login(event)">
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="Ej: usuario@email.com" required />
+
+      <label>Contraseña</label>
+      <input type="password" placeholder="Ingresa tu contraseña" required />
+
+      <button type="submit">Ingresar</button>
+    </form>
+
+    <div class="links">
+      <a href="#">¿Olvidaste tu contraseña?</a>
+      <br><br>
+      ¿No tienes cuenta? <a href="#">Regístrate</a>
+    </div>
+
+    <div class="message success" id="successMessage">
+      Inicio de sesión exitoso. Tokens generados correctamente.
+    </div>
+
+    <div class="message error" id="errorMessage">
+      Credenciales incorrectas o cuenta no verificada.
+    </div>
+  </div>
+
+  <script>
+    function login(event) {
+      event.preventDefault();
+
+      document.getElementById("successMessage").style.display = "block";
+      document.getElementById("errorMessage").style.display = "none";
+
+      // Simulación visual:
+      // Aquí el backend generaría access_token y refresh_token.
+    }
+  </script>
+
+</body>
+</html>

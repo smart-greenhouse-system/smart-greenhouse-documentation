@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>RF04 - Recuperar contraseña</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f3f8f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 380px;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #2e7d32;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #256628;
+}
+
+.message {
+  margin-top: 15px;
+  display: none;
+  padding: 10px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-radius: 8px;
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>Recuperar contraseña</h2>
+
+  <input type="email" placeholder="Correo electrónico" required>
+  <button onclick="sendEmail()">Enviar enlace</button>
+
+  <hr>
+
+  <h2>Restablecer contraseña</h2>
+
+  <input type="password" placeholder="Nueva contraseña">
+  <input type="password" placeholder="Confirmar contraseña">
+
+  <button onclick="resetPassword()">Cambiar contraseña</button>
+
+  <div class="message" id="msg">
+    Operación realizada correctamente
+  </div>
+
+</div>
+
+<script>
+function sendEmail(){
+  document.getElementById("msg").style.display = "block";
+  document.getElementById("msg").innerText = "Correo de recuperación enviado";
+}
+
+function resetPassword(){
+  document.getElementById("msg").style.display = "block";
+  document.getElementById("msg").innerText = "Contraseña actualizada correctamente";
+}
+</script>
+
+</body>
+</html>

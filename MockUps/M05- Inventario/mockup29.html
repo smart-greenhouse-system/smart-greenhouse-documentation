@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF29 - Consumo de Recursos</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    select, input {
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+
+    .auto {
+      color: #1565c0;
+      font-weight: bold;
+    }
+
+    .manual {
+      color: #ef6c00;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Registro de consumo de recursos</h1>
+
+  <div class="form-grid">
+    <select>
+      <option>Seleccionar insumo</option>
+      <option>Agua</option>
+      <option>Fertilizante orgánico</option>
+      <option>Pesticida</option>
+      <option>Semillas</option>
+    </select>
+
+    <select>
+      <option>Seleccionar cultivo</option>
+      <option>Tomate Cherry</option>
+      <option>Lechuga Romana</option>
+    </select>
+
+    <input type="number" placeholder="Cantidad usada">
+
+    <select>
+      <option>Unidad</option>
+      <option>L</option>
+      <option>kg</option>
+      <option>ml</option>
+      <option>unidad</option>
+    </select>
+  </div>
+
+  <button>Registrar consumo</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Recurso/Insumo</th>
+        <th>Cantidad</th>
+        <th>Cultivo</th>
+        <th>Origen</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>2026-04-28</td>
+        <td>Agua</td>
+        <td>45 L</td>
+        <td>Tomate Cherry</td>
+        <td class="auto">Automático por riego</td>
+      </tr>
+
+      <tr>
+        <td>2026-04-27</td>
+        <td>Fertilizante orgánico</td>
+        <td>2 kg</td>
+        <td>Lechuga Romana</td>
+        <td class="manual">Manual</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

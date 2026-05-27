@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF15 - Dashboard en Tiempo Real</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      background: #e8f5e9;
+      text-align: center;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .warning {
+      color: #c62828;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    canvas {
+      margin-top: 30px;
+    }
+
+    @media(max-width:700px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Dashboard en tiempo real</h1>
+
+  <div class="grid">
+    <div class="card">
+      <div class="value" id="temp">24.5 °C</div>
+      <div>Temperatura</div>
+    </div>
+
+    <div class="card">
+      <div class="value" id="hum">60 %</div>
+      <div>Humedad aire</div>
+    </div>
+
+    <div class="card">
+      <div class="value" id="soil">45 %</div>
+      <div>Humedad suelo</div>
+    </div>
+
+    <div class="card">
+      <div class="value" id="light">800 lux</div>
+      <div>Luz</div>
+    </div>
+  </div>
+
+  <canvas id="chart"></canvas>
+
+</div>
+
+<script>
+  const ctx = document.getElementById('chart');
+
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: [],
+      datasets: [{
+        label: 'Temperatura',
+        data: [],
+        borderWidth: 2
+      }]
+    }
+  });
+
+  function updateData() {
+    let temp = (20 + Math.random() * 5).toFixed(1);
+
+    document.getElementById("temp").innerText = temp + " °C";
+
+    chart.data.labels.push(new Date().toLocaleTimeString());
+    chart.data.datasets[0].data.push(temp);
+
+    if(chart.data.labels.length > 10){
+      chart.data.labels.shift();
+      chart.data.datasets[0].data.shift();
+    }
+
+    chart.update();
+  }
+
+  setInterval(updateData, 5000);
+</script>
+
+</body>
+</html>

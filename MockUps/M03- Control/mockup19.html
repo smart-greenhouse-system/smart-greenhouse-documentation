@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF19 - Programación de Riego</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-main {
+      background: #2e7d32;
+      color: white;
+    }
+
+    .btn-warning {
+      background: #f9a825;
+      color: white;
+    }
+
+    .btn-danger {
+      background: #c62828;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .enabled {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .disabled {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    @media(max-width: 800px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Programación de riego</h1>
+  <p>Configura ciclos de riego por día, hora y duración.</p>
+
+  <div class="form-grid">
+    <select>
+      <option>Día de la semana</option>
+      <option>Lunes</option>
+      <option>Martes</option>
+      <option>Miércoles</option>
+      <option>Jueves</option>
+      <option>Viernes</option>
+      <option>Sábado</option>
+      <option>Domingo</option>
+    </select>
+
+    <input type="time">
+
+    <input type="number" placeholder="Duración (min)">
+
+    <button class="btn-main" onclick="showMessage('Horario de riego creado correctamente')">
+      Guardar
+    </button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Día</th>
+        <th>Hora inicio</th>
+        <th>Duración</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Lunes</td>
+        <td>06:00</td>
+        <td>15 min</td>
+        <td class="enabled">Activo</td>
+        <td>
+          <button class="btn-warning" onclick="showMessage('Horario desactivado')">Desactivar</button>
+          <button class="btn-danger" onclick="showMessage('Horario eliminado')">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>Miércoles</td>
+        <td>18:30</td>
+        <td>10 min</td>
+        <td class="disabled">Inactivo</td>
+        <td>
+          <button class="btn-main" onclick="showMessage('Horario activado')">Activar</button>
+          <button class="btn-danger" onclick="showMessage('Horario eliminado')">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="message" id="message">
+    Operación realizada correctamente.
+  </div>
+</div>
+
+<script>
+  function showMessage(text) {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("message").innerText = text;
+  }
+</script>
+
+</body>
+</html>

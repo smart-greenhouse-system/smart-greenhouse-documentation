@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF08 - Variables Ambientales</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      padding: 20px;
+      border-radius: 12px;
+      background: #e8f5e9;
+      text-align: center;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .label {
+      margin-top: 5px;
+      color: #555;
+    }
+
+    .invalid {
+      background: #fdecea;
+      color: #c62828;
+    }
+
+    @media(max-width:600px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Monitoreo Ambiental</h1>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="value">24.5 °C</div>
+      <div class="label">Temperatura</div>
+    </div>
+
+    <div class="card">
+      <div class="value">60 %</div>
+      <div class="label">Humedad del aire</div>
+    </div>
+
+    <div class="card">
+      <div class="value">45 %</div>
+      <div class="label">Humedad del suelo</div>
+    </div>
+
+    <div class="card">
+      <div class="value">800 lux</div>
+      <div class="label">Intensidad lumínica</div>
+    </div>
+
+    <div class="card invalid">
+      <div class="value">--</div>
+      <div class="label">CO₂ (sensor desconectado)</div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

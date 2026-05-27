@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF25 - Observaciones del Cultivo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    textarea, select, input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .note {
+      margin-top: 20px;
+      padding: 15px;
+      border-left: 5px solid #2e7d32;
+      background: #e8f5e9;
+      border-radius: 8px;
+    }
+
+    .date {
+      font-size: 13px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Observaciones del cultivo</h1>
+
+  <select>
+    <option>Seleccionar cultivo</option>
+    <option>Tomate Cherry - Invernadero Norte</option>
+    <option>Lechuga Romana - Invernadero Sur</option>
+  </select>
+
+  <input type="date">
+
+  <textarea rows="5" placeholder="Escribe una observación del cultivo..."></textarea>
+
+  <button>Guardar observación</button>
+
+  <div class="note">
+    <strong>Aplicación de fertilizante</strong>
+    <p>Se aplicó fertilizante orgánico en la zona A del cultivo.</p>
+    <div class="date">2026-04-28 - Operador</div>
+  </div>
+
+  <div class="note">
+    <strong>Observación visual</strong>
+    <p>Se detectaron hojas con cambio leve de coloración.</p>
+    <div class="date">2026-04-27 - Operador</div>
+  </div>
+</div>
+
+</body>
+</html>

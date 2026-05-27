@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF11 - Historial de Datos</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Historial de sensores</h1>
+
+  <div class="filters">
+    <select>
+      <option>Seleccionar sensor</option>
+      <option>SEN-001</option>
+      <option>SEN-002</option>
+    </select>
+
+    <input type="date">
+    <input type="date">
+  </div>
+
+  <button>Consultar</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Valor</th>
+        <th>Unidad</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>2026-04-28 10:00</td>
+        <td>24.5</td>
+        <td>°C</td>
+      </tr>
+
+      <tr>
+        <td>2026-04-28 10:05</td>
+        <td>25.1</td>
+        <td>°C</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

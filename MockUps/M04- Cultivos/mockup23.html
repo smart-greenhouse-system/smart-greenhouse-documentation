@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF23 - Alertas del Sistema</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .card {
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: #e8f5e9;
+    }
+
+    .card.warning {
+      background: #fff8e1;
+      color: #f9a825;
+    }
+
+    .card.critical {
+      background: #fdecea;
+      color: #c62828;
+    }
+
+    .value {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+
+    .warning-text {
+      color: #f9a825;
+      font-weight: bold;
+    }
+
+    .critical-text {
+      color: #c62828;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Alertas del sistema</h1>
+
+  <div class="summary">
+    <div class="card">
+      <div class="value">12</div>
+      <div>Total alertas</div>
+    </div>
+
+    <div class="card warning">
+      <div class="value">5</div>
+      <div>Advertencias</div>
+    </div>
+
+    <div class="card critical">
+      <div class="value">7</div>
+      <div>Críticas</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Origen</th>
+        <th>Descripción</th>
+        <th>Severidad</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>2026-04-28 10:00</td>
+        <td>Temperatura</td>
+        <td>Superó el umbral máximo</td>
+        <td class="critical-text">Crítico</td>
+      </tr>
+
+      <tr>
+        <td>2026-04-28 10:05</td>
+        <td>Sensor humedad</td>
+        <td>Sensor offline</td>
+        <td class="critical-text">Crítico</td>
+      </tr>
+
+      <tr>
+        <td>2026-04-28 10:10</td>
+        <td>Luz</td>
+        <td>Debajo del umbral mínimo</td>
+        <td class="warning-text">Advertencia</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

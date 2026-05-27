@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF13 - Estado de Sensores</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+
+    .online {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .offline {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #f9a825;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Estado de sensores</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tipo</th>
+        <th>Última lectura</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>SEN-001</td>
+        <td>Temperatura</td>
+        <td>Hace 10 segundos</td>
+        <td class="online">Online</td>
+      </tr>
+
+      <tr>
+        <td>SEN-002</td>
+        <td>Humedad suelo</td>
+        <td>Hace 2 minutos</td>
+        <td class="warning">Inactivo</td>
+      </tr>
+
+      <tr>
+        <td>SEN-003</td>
+        <td>Luz</td>
+        <td>Hace 10 minutos</td>
+        <td class="offline">Offline</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF09 - Estado MQTT</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    .status {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .connected {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .disconnected {
+      background: #fdecea;
+      color: #c62828;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .card {
+      padding: 15px;
+      border-radius: 10px;
+      background: #f1f1f1;
+      text-align: center;
+    }
+
+    .value {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      width: 100%;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Estado de transmisión MQTT</h1>
+
+  <div class="status connected" id="status">
+    Dispositivo conectado al broker MQTT
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="value">QoS 1</div>
+      <div>Calidad de servicio</div>
+    </div>
+
+    <div class="card">
+      <div class="value">Activo</div>
+      <div>Broker</div>
+    </div>
+
+    <div class="card">
+      <div class="value">sensor/001/data</div>
+      <div>Topic</div>
+    </div>
+
+    <div class="card">
+      <div class="value">Online</div>
+      <div>Estado dispositivo</div>
+    </div>
+  </div>
+
+  <button onclick="simulateDisconnect()">Simular desconexión</button>
+
+</div>
+
+<script>
+function simulateDisconnect(){
+  let status = document.getElementById("status");
+  status.classList.remove("connected");
+  status.classList.add("disconnected");
+  status.innerText = "Dispositivo desconectado (LWT detectado)";
+}
+</script>
+
+</body>
+</html>

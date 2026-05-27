@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF16 - Control de Actuadores</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .icon {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .state {
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .on {
+      color: #2e7d32;
+    }
+
+    .off {
+      color: #c62828;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-on {
+      background: #2e7d32;
+    }
+
+    .btn-off {
+      background: #c62828;
+    }
+
+    .message {
+      display: none;
+      margin-top: 25px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    @media(max-width: 750px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Control de actuadores</h1>
+  <p>Activa o desactiva individualmente los sistemas del invernadero.</p>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">💧</div>
+      <h3>Bomba de riego</h3>
+      <div class="state off" id="statePump">Apagada</div>
+      <div class="buttons">
+        <button class="btn-on" onclick="setState('statePump', 'Encendida', 'on')">ON</button>
+        <button class="btn-off" onclick="setState('statePump', 'Apagada', 'off')">OFF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">🌬️</div>
+      <h3>Ventilador</h3>
+      <div class="state on" id="stateFan">Encendido</div>
+      <div class="buttons">
+        <button class="btn-on" onclick="setState('stateFan', 'Encendido', 'on')">ON</button>
+        <button class="btn-off" onclick="setState('stateFan', 'Apagado', 'off')">OFF</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="icon">💡</div>
+      <h3>Iluminación</h3>
+      <div class="state off" id="stateLight">Apagada</div>
+      <div class="buttons">
+        <button class="btn-on" onclick="setState('stateLight', 'Encendida', 'on')">ON</button>
+        <button class="btn-off" onclick="setState('stateLight', 'Apagada', 'off')">OFF</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="message" id="message">
+    Comando enviado y estado confirmado por MQTT.
+  </div>
+</div>
+
+<script>
+  function setState(id, text, className) {
+    const element = document.getElementById(id);
+    element.innerText = text;
+    element.className = "state " + className;
+
+    document.getElementById("message").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

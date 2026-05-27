@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF18 - Control Manual</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+      background: #fafafa;
+    }
+
+    .state {
+      font-size: 22px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .manual {
+      color: #ef6c00;
+    }
+
+    .auto {
+      color: #2e7d32;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    .on {
+      background: #2e7d32;
+    }
+
+    .off {
+      background: #c62828;
+    }
+
+    .warning {
+      color: #ef6c00;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Modo manual (override)</h1>
+
+  <div class="card">
+    <h3>Bomba de riego</h3>
+    <div class="state manual">Manual activo</div>
+    <button class="on">Encender</button>
+    <button class="off">Apagar</button>
+    <div class="warning">El modo automático está pausado para este actuador</div>
+  </div>
+
+  <div class="card">
+    <h3>Ventilador</h3>
+    <div class="state auto">Automático activo</div>
+    <button class="on">Encender</button>
+    <button class="off">Apagar</button>
+  </div>
+
+</div>
+
+</body>
+</html>

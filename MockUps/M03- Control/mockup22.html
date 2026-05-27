@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF22 - Configuración de Umbrales</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .warning {
+      color: #f9a825;
+      font-weight: bold;
+    }
+
+    .critical {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .active {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .inactive {
+      color: #777;
+      font-weight: bold;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    @media(max-width: 900px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Configuración de umbrales</h1>
+  <p>Define límites mínimos y máximos para generar alertas y activar reglas automáticas.</p>
+
+  <div class="form-grid">
+    <select>
+      <option>Invernadero</option>
+      <option>Invernadero Norte</option>
+      <option>Invernadero Sur</option>
+    </select>
+
+    <select>
+      <option>Variable</option>
+      <option>Temperatura</option>
+      <option>Humedad aire</option>
+      <option>Humedad suelo</option>
+      <option>Luz</option>
+    </select>
+
+    <input type="number" placeholder="Mínimo">
+
+    <input type="number" placeholder="Máximo">
+
+    <select>
+      <option>Severidad</option>
+      <option>Advertencia</option>
+      <option>Crítico</option>
+    </select>
+  </div>
+
+  <button onclick="showMessage()">Guardar umbral</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Invernadero</th>
+        <th>Variable</th>
+        <th>Mínimo</th>
+        <th>Máximo</th>
+        <th>Severidad</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Invernadero Norte</td>
+        <td>Temperatura</td>
+        <td>18 °C</td>
+        <td>30 °C</td>
+        <td class="critical">Crítico</td>
+        <td class="active">Activo</td>
+      </tr>
+
+      <tr>
+        <td>Invernadero Norte</td>
+        <td>Humedad suelo</td>
+        <td>35 %</td>
+        <td>80 %</td>
+        <td class="warning">Advertencia</td>
+        <td class="active">Activo</td>
+      </tr>
+
+      <tr>
+        <td>Invernadero Sur</td>
+        <td>Luz</td>
+        <td>500 lux</td>
+        <td>9000 lux</td>
+        <td class="warning">Advertencia</td>
+        <td class="inactive">Inactivo</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="message" id="message">
+    Umbral guardado correctamente.
+  </div>
+</div>
+
+<script>
+  function showMessage() {
+    document.getElementById("message").style.display = "block";
+  }
+</script>
+
+</body>
+</html>

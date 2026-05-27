@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF28 - Histórico de Cultivos</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    select, input {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+
+    .completed {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .warning {
+      color: #f9a825;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Histórico de cultivos</h1>
+
+  <div class="filters">
+    <select>
+      <option>Tipo de cultivo</option>
+      <option>Tomate</option>
+      <option>Lechuga</option>
+    </select>
+
+    <input type="date">
+    <input type="date">
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Cultivo</th>
+        <th>Fecha siembra</th>
+        <th>Fecha estimada</th>
+        <th>Fecha cosecha</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Tomate Cherry</td>
+        <td>2026-03-01</td>
+        <td>2026-05-30</td>
+        <td>2026-05-28</td>
+        <td class="completed">Completado</td>
+      </tr>
+
+      <tr>
+        <td>Lechuga Romana</td>
+        <td>2026-04-05</td>
+        <td>2026-05-20</td>
+        <td>-</td>
+        <td class="warning">Datos incompletos</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>

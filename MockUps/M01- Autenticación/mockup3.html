@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF03 - Roles y Permisos</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    .user-card {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 200px 140px;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .user-info strong {
+      display: block;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .user-info span {
+      color: #777;
+      font-size: 14px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 100%;
+    }
+
+    button {
+      padding: 11px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+
+    .permissions {
+      margin-top: 30px;
+      border-top: 1px solid #ddd;
+      padding-top: 25px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .allowed {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .denied {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 700px) {
+      .user-card {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Gestión de roles y permisos</h1>
+    <p>Asigna roles a los usuarios y controla sus permisos dentro del sistema Smart Greenhouse.</p>
+
+    <div class="user-card">
+      <div class="user-info">
+        <strong>Juan Pérez</strong>
+        <span>juan@email.com</span>
+      </div>
+
+      <select>
+        <option>superadmin</option>
+        <option selected>admin</option>
+        <option>operador</option>
+        <option>viewer</option>
+      </select>
+
+      <button onclick="saveRole()">Guardar</button>
+    </div>
+
+    <div class="user-card">
+      <div class="user-info">
+        <strong>Laura Gómez</strong>
+        <span>laura@email.com</span>
+      </div>
+
+      <select>
+        <option>superadmin</option>
+        <option>admin</option>
+        <option selected>operador</option>
+        <option>viewer</option>
+      </select>
+
+      <button onclick="saveRole()">Guardar</button>
+    </div>
+
+    <div class="permissions">
+      <h2>Matriz de permisos por rol</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Rol</th>
+            <th>Lectura</th>
+            <th>Escritura</th>
+            <th>Ejecutar comandos</th>
+            <th>Administrar usuarios</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>superadmin</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+          </tr>
+
+          <tr>
+            <td>admin</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+          </tr>
+
+          <tr>
+            <td>operador</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="allowed">Sí</td>
+            <td class="denied">No</td>
+          </tr>
+
+          <tr>
+            <td>viewer</td>
+            <td class="allowed">Sí</td>
+            <td class="denied">No</td>
+            <td class="denied">No</td>
+            <td class="denied">No</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="message" id="message">
+      Rol actualizado correctamente. Los permisos serán aplicados al usuario.
+    </div>
+  </div>
+
+  <script>
+    function saveRole() {
+      document.getElementById("message").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

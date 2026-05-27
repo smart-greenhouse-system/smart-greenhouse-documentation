@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF21 - Historial de Actuadores</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 10px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background: #e8f5e9;
+    }
+
+    .manual {
+      color: #ef6c00;
+      font-weight: bold;
+    }
+
+    .automatic {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .scheduled {
+      color: #1565c0;
+      font-weight: bold;
+    }
+
+    .failed {
+      color: #c62828;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Historial de acciones de actuadores</h1>
+
+  <div class="filters">
+    <select>
+      <option>Seleccionar actuador</option>
+      <option>Bomba de riego</option>
+      <option>Ventilador</option>
+    </select>
+
+    <select>
+      <option>Tipo de acción</option>
+      <option>Manual</option>
+      <option>Automático</option>
+      <option>Programado</option>
+    </select>
+
+    <input type="date">
+    <input type="date">
+  </div>
+
+  <button>Consultar</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Actuador</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Duración</th>
+        <th>Tipo</th>
+        <th>Resultado</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>Bomba de riego</td>
+        <td>10:00</td>
+        <td>10:15</td>
+        <td>15 min</td>
+        <td class="scheduled">Programado</td>
+        <td class="automatic">Exitoso</td>
+      </tr>
+
+      <tr>
+        <td>Ventilador</td>
+        <td>11:00</td>
+        <td>11:10</td>
+        <td>10 min</td>
+        <td class="automatic">Automático</td>
+        <td class="automatic">Exitoso</td>
+      </tr>
+
+      <tr>
+        <td>Iluminación</td>
+        <td>12:00</td>
+        <td>--</td>
+        <td>--</td>
+        <td class="manual">Manual</td>
+        <td class="failed">Fallido</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+
+</body>
+</html>

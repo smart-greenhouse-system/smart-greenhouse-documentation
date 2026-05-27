@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF01 - Registro de Usuario</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 380px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 13px;
+      background: #2e7d32;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #256628;
+    }
+
+    .login-link {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      color: #2e7d32;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Crear cuenta</h1>
+    <p>Regístrate para acceder al sistema Smart Greenhouse</p>
+
+    <form onsubmit="showMessage(event)">
+      <label>Nombre completo</label>
+      <input type="text" placeholder="Ej: Juan Pérez" required />
+
+      <label>Correo electrónico</label>
+      <input type="email" placeholder="Ej: usuario@email.com" required />
+
+      <label>Contraseña</label>
+      <input type="password" placeholder="Mínimo 8 caracteres" required minlength="8" />
+
+      <label>Confirmar contraseña</label>
+      <input type="password" placeholder="Repite tu contraseña" required minlength="8" />
+
+      <button type="submit">Registrarse</button>
+    </form>
+
+    <div class="login-link">
+      ¿Ya tienes cuenta? <a href="#">Inicia sesión</a>
+    </div>
+
+    <div class="message" id="successMessage">
+      Cuenta creada correctamente. Revisa tu correo para activarla.
+    </div>
+  </div>
+
+  <script>
+    function showMessage(event) {
+      event.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>

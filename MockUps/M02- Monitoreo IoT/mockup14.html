@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>RF14 - Validación de Lecturas Anómalas</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f8f4;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    p {
+      color: #666;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      padding: 18px;
+      border-radius: 12px;
+      text-align: center;
+      background: #e8f5e9;
+    }
+
+    .card.warning {
+      background: #fff8e1;
+      color: #f9a825;
+    }
+
+    .card.danger {
+      background: #fdecea;
+      color: #c62828;
+    }
+
+    .value {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .label {
+      font-size: 14px;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 25px;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .valid {
+      color: #2e7d32;
+      font-weight: bold;
+    }
+
+    .invalid {
+      color: #c62828;
+      font-weight: bold;
+    }
+
+    .pending {
+      color: #f9a825;
+      font-weight: bold;
+    }
+
+    @media(max-width: 700px) {
+      .summary {
+        grid-template-columns: 1fr;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Validación de lecturas</h1>
+  <p>Control de datos válidos, anómalos y descartados por el sistema.</p>
+
+  <div class="summary">
+    <div class="card">
+      <div class="value">128</div>
+      <div class="label">Lecturas válidas</div>
+    </div>
+
+    <div class="card warning">
+      <div class="value">4</div>
+      <div class="label">Lecturas pendientes</div>
+    </div>
+
+    <div class="card danger">
+      <div class="value">9</div>
+      <div class="label">Lecturas inválidas</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sensor</th>
+        <th>Variable</th>
+        <th>Valor recibido</th>
+        <th>Rango permitido</th>
+        <th>Estado</th>
+        <th>Motivo</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td>SEN-001</td>
+        <td>Temperatura</td>
+        <td>24.5 °C</td>
+        <td>-10 a 80 °C</td>
+        <td class="valid">Válida</td>
+        <td>Dentro del rango</td>
+      </tr>
+
+      <tr>
+        <td>SEN-002</td>
+        <td>Humedad suelo</td>
+        <td>145 %</td>
+        <td>0 a 100 %</td>
+        <td class="invalid">Inválida</td>
+        <td>Valor fuera de rango</td>
+      </tr>
+
+      <tr>
+        <td>SEN-003</td>
+        <td>Luz</td>
+        <td>null</td>
+        <td>0 a 100000 lux</td>
+        <td class="invalid">Inválida</td>
+        <td>Dato ausente</td>
+      </tr>
+
+      <tr>
+        <td>SEN-004</td>
+        <td>CO₂</td>
+        <td>800 ppm</td>
+        <td>No configurado</td>
+        <td class="pending">Pendiente</td>
+        <td>Rango no definido</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
